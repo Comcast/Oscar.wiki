@@ -30,8 +30,9 @@
 		ArrayDeque<String> ads = DictionaryTLV.getTypeHierarchyStack(sTLV_NETWORK_ACCESS, new DictionarySQLQueries(DictionarySQLQueries.DOCSIS_QUERY_TYPE));
 
 				
+		String sDISABLE_NETWORK_ACCESS = "0";
 		try {
-			DictionaryTLV.updateDictionaryValue(ads ,ja.getJSONObject(0),"0");
+			DictionaryTLV.updateDictionaryValue(ads ,ja.getJSONObject(0),sDISABLE_NETWORK_ACCESS);
 		} catch (JSONException e) {
 			e.printStackTrace();
 		}
