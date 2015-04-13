@@ -26,7 +26,9 @@
 		/*Output Dictionary*/
 		System.out.println("Before Edit:" + ja);
 		
-		ArrayDeque<String> ads = DictionaryTLV.getTypeHierarchyStack("3", new DictionarySQLQueries(DictionarySQLQueries.DOCSIS_QUERY_TYPE));
+		String sTLV_NETWORK_ACCESS = "3";
+		ArrayDeque<String> ads = DictionaryTLV.getTypeHierarchyStack(sTLV_NETWORK_ACCESS, new DictionarySQLQueries(DictionarySQLQueries.DOCSIS_QUERY_TYPE));
+
 				
 		try {
 			DictionaryTLV.updateDictionaryValue(ads ,ja.getJSONObject(0),"0");
