@@ -11,7 +11,7 @@ Typical usage:
 ### Bulk Build 
 Compile all files to binary from the input directory. Output directory optional.
 
-    -b,--bulk <bin/txt> <input dir> <output dir>
+    -b,--bulk <bin|txt> <input dir> <output dir>
 
 ### Compile
 Compile text to binary.
