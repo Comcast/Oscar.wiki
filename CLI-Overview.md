@@ -50,7 +50,7 @@ Display the DigitMap of the input file - PacketCable ONLY.
 ### Downstream Frequency Insertion
 Insert this downstream frequency during file compilation.
                        
-     -df,--dFreq <downstream frequency>
+     -df,--dsfreq <downstream frequency>
 
 Example:
 
