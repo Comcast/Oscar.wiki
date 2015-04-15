@@ -4,7 +4,9 @@
 OSCAR is a Java-based CableLabs(c) Configuration File Builder API for DOCSIS, PacketCable and DPoE files.
 
 ### Information
+* [Requirements](https://github.com/Comcast/Oscar/wiki/Requirements)
 * [Installation](https://github.com/Comcast/Oscar/wiki/Installation)
 * [API Overview](https://github.com/Comcast/Oscar/wiki/API-Overview)
 * [CLI Overview](https://github.com/Comcast/Oscar/wiki/CLI-Overview)
-* [Requirements](https://github.com/Comcast/Oscar/wiki/Requirements)
+* [TLV Dictonary](https://github.com/Comcast/Oscar/wiki/TLVDictonary)
+
