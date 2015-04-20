@@ -38,9 +38,9 @@ Examples:
         java -jar oscar.jar -c -i input.txt -o output.bin -cvc m=manufacturer.cvc c=cosigner.cvc
 
 ### Decompile
-Decompile binary to text.             
+Decompile binary to text. Option v for full TLV display.            
 
-    -d,--decompile
+    -d,--decompile <v{erbose}>
 
 ### Display Digitmap
 Display the DigitMap of the input file - PacketCable ONLY.
@@ -245,6 +245,6 @@ Display current version.
     -version
 
 ### Display Hex
-Display the hex of the input file.
+Display the hex of the input file. Option t creates a newline at the start of every top level TLV (binary files only).
                                       
     -x,--hex                                          
