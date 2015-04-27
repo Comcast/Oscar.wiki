@@ -11,5 +11,5 @@ OSCAR is a Java-based CableLabs&reg; Configuration File Builder API for DOCSIS&r
 * [CLI Overview](https://github.com/Comcast/Oscar/wiki/CLI-Overview)
 * [TLV Dictonary](https://github.com/Comcast/Oscar/wiki/TLV-Dictonary)
 * [DPoE&trade;](https://github.com/Comcast/Oscar/wiki/DPoE)
-* [Editing Configuration files](https://github.com/Comcast/Oscar/wiki/Editing-a-Configuration-File)
+* [Editing Configuration Files](https://github.com/Comcast/Oscar/wiki/Editing-a-Configuration-File)
 
