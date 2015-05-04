@@ -11,6 +11,7 @@
 **OSCAR v2.0 will have Net-SNMP Support to support OID Name resolution with NO License Requirements "FREE"!!!**
 
 Net-SNMP is written in C and will need to be individually compiled for the specific Operating System
+#
 ####Supported OS
 * Windows(32bit)
 * Linux
