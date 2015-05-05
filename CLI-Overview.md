@@ -170,7 +170,7 @@ Example:
 ### Specification
 Set specification and version of the file to be compiled/decompiled.
          
-    -s,--spec <d{ocsis}/p{acketcable}> <version>
+    -s,--spec <d{ocsis}|p{acketcable}|d{po}e> <version>
 
 Examples:
 
@@ -182,10 +182,16 @@ Examples:
 
         java -jar oscar.jar -s p 1.5 -c -i input.txt -o output.bin
 
+* DPoE
+
+        java -jar oscar.jar -s de 2 -c -i input.txt -o output.bin
+
+
 Supported Versions:
 
 * DOCSIS 1.0, 1.1, 2.0, 3.0, 3.1
 * PacketCable 1.0, 1.5, 2.0
+* DPoE 1.0, 2.0
 
 ### SNMP4J License
 Use this license for SNMP OID Name resolution.
