@@ -4,4 +4,4 @@ Notepad++ is a free Text Editor that conforms well for OSCAR, it provide code fo
 
 We created a User-defined Language that will make editing a file much easier.  Simply import the file into Notepad++
 
-[Download Language File](https://github.com/Comcast/Oscar/blob/master/Notepad%2B%2B/OSCAR)
+[View Language File](https://github.com/Comcast/Oscar/blob/master/Notepad%2B%2B/OSCAR)
