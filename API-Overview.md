@@ -1,6 +1,6 @@
 ### Edit Docsis File from Binary
 
-        /*DOCSIS Configuration*/
+		/*DOCSIS Configuration*/
 		String sDocsisConfigFileHex = "03:01:01:18:20:01:02:00:01:04:04:68:73:64:00:06:01:07:08:04:00:0B:B8:00:09:04:00:98:96:80:0E:02:17:C8:0F:01:02:19:13:01:02:00:02:06:01:07:08:04:00:86:47:00:09:04:01:31:2D:00:0B:18:30:16:06:08:2B:06:01:02:01:01:04:00:04:0A:54:65:73:74:53:74:72:69:6E:67:06:10:3F:CE:39:77:E9:F1:CE:08:D7:16:6E:5E:24:20:90:0E:07:10:32:88:B7:8F:05:A3:8D:D1:32:9C:6C:BD:49:4E:1D:5A:FF:00:00:00";
 	
 		/*Create TLV Builder*/
@@ -26,13 +26,10 @@
 		/*Output Dictionary*/
 		System.out.println("Before Edit:" + ja);
 		
-		String sTLV_NETWORK_ACCESS = "3";
-		ArrayDeque<String> ads = DictionaryTLV.getTypeHierarchyStack(sTLV_NETWORK_ACCESS, new DictionarySQLQueries(DictionarySQLQueries.DOCSIS_QUERY_TYPE));
-
+		ArrayDeque<String> ads = DictionaryTLV.getTypeHierarchyStack("3", new DictionarySQLQueries(DictionarySQLQueries.DOCSIS_DICTIONARY_TABLE_NAME));
 				
-		String sDISABLE_NETWORK_ACCESS = "0";
 		try {
-			DictionaryTLV.updateDictionaryValue(ads ,ja.getJSONObject(0),sDISABLE_NETWORK_ACCESS);
+			DictionaryTLV.updateDictionaryValue(ads ,ja.getJSONObject(0),"0");
 		} catch (JSONException e) {
 			e.printStackTrace();
 		}
@@ -40,9 +37,10 @@
 		/*Output Dictionary*/
 		System.out.println("After Edit: " + ja);
 			
-		ConfigrationFileExport cfe = new ConfigrationFileExport(new TlvAssembler(ja).clone());
+		ConfigurationFileExport cfe = new ConfigurationFileExport(new TlvAssembler(ja).clone(),ConfigurationFileExport.DOCSIS_VER_10);
 		
-		System.out.println(cfe.toPrettyPrint(0));
+		System.out.println(cfe.toPrettyPrint(ConfigurationFileExport.EXPORT_FOUND_TLV));
+		
 
 ### Edit Docsis File from Text
 		/* Sample Configuration Does not contain TFTP SERVER ADDRESS*/
@@ -66,7 +64,7 @@
 		
 		ConfigurationFileExport cfe = new ConfigurationFileExport(cf);
 		
-		System.out.print(cfe.toPrettyPrint(1));
+		System.out.println(cfe.toPrettyPrint(ConfigurationFileExport.EXPORT_FOUND_TLV));
 
 
 Further API Examples can be found at: https://github.com/Comcast/Oscar/tree/master/src/com/comcast/oscar/examples/api 
