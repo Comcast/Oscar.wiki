@@ -7,7 +7,7 @@ To add TLVs to the dictionary we recommend using an editor such as [DB Browser f
 _TLV_NAME Column_
 
  
-* The name be any Alpha Numeric character with the following Restrictions
+* The name may be any Alpha Numeric Character with the following Restrictions
 * MUST be one word, No Spaces
 * Can have the combination of the following
 * Aa-Zz, 0-9, - 
