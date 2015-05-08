@@ -2,7 +2,7 @@
 
 [Download Net-SNMP for your OS](http://sourceforge.net/projects/net-snmp/files/net-snmp%20binaries/5.7-binaries/)
 
-OSCAR does **NOT** require NetSNMP, but if you desire to translate Dotted OIDs to Textual OID you will need to install Net-SNMP
+OSCAR does **NOT** require NetSNMP, but if you desire to translate Dotted OIDs to Textual OIDs you will need to install Net-SNMP
 
 ####**Dotted OID**
 
