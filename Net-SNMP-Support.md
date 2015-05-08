@@ -1,18 +1,13 @@
-### Net-SNMP Support - OSCAR v2.0 (Late 2015)
+### Net-SNMP v5.7
 
-**OSCAR Requires a SNMP4J License Key to resolve this OID**
+[Download Net-SNMP](http://sourceforge.net/projects/net-snmp/files/net-snmp%20binaries/5.7-binaries/)
 
-* Snmp11 docsDevNmAccessIp.1 IpAddress "0.0.0.0";
+OSCAR does **NOT** require NetSNMP, but if you desire to translate Dotted OIDs to Textual OID you will need to install
 
-**OSCAR Does NOT require a License Key to resolve the same Numeric OID**
+**Dotted OID**
 
-* Snmp11 1.3.6.1.2.1.69.1.2.1.2.1 IpAddress "0.0.0.0";
+`Snmp11 1.3.6.1.2.1.69.1.2.1.2.1 IpAddress "0.0.0.0";`
 
-**OSCAR v2.0 will have Net-SNMP Support to support OID Name resolution with NO License Requirements "FREE"!!!**
+**Textual OID**
 
-Net-SNMP is written in C and will need to be individually compiled for the specific Operating System
-#
-####Supported OS
-* Windows(32bit)
-* Linux
-* MacOS
+`Snmp11 docsDevNmAccessIp.1 IpAddress "0.0.0.0";` 
