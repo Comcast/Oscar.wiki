@@ -1,4 +1,4 @@
-## ANTLR Code Generator - OSCAR v1.1
+## ANTLR Code Generator
 
 Edit File: **/Oscar/ANTLR/grammar/tlv.g4** to modify or add keywords
 
