@@ -2,7 +2,6 @@
 
 Java HotSpot: JRE 1.5 Minimum
 
-
 ### Platforms
 
 Tested: Windows, Linux and Mac
