@@ -14,6 +14,6 @@ OSCAR does **NOT** require NetSNMP, but if you desire to translate Dotted OIDs t
 
 ####**Caveat**
 
-When using OSCAR for the first time with NetSNMP there is a performance hit, because of a system call to the snmptranslate application to do the OID lookup.  As each time you use OSCAR, a DB mapping of the Dotted-OID <=> Textual-OID is created and this will reduce the lookup time by by-passing snmptranslate.
+When using OSCAR for the first time with NetSNMP, there is a performance hit, because of a system call to the snmptranslate application to do the OID lookup.  As each time you use OSCAR, a DB mapping of the Dotted-OID <=> Textual-OID is created, and this will reduce the lookup time by by-passing snmptranslate.
 
 This file is located in **db/DottedTextualNetSNMPMap.json**
