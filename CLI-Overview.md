@@ -120,30 +120,6 @@ Example:
 
     java -jar oscar.jar -c -i input.txt -o output.bin -k sharedsecret.txt
 
-
-# Compile MIBS      
-Compile MIBS from the mibs directory. Set false to ignore check for SMI conformance (default true). Verbose optional.
-
-    -M,--mibscompile <t{rue}|f{alse}> <v{erbose}>
-
-Examples:
-
-* SMI Conformance
-
-        java -jar oscar.jar -M t
-
-* No SMI Conformance
-
-        java -jar oscar.jar -M f
-
-* SMI Conformance Verbose
-
-        java -jar oscar.jar -M t v
-
-* No SMI Conformance Verbose
-
-        java -jar oscar.jar -M f v
-
 ### Maximum CPEs Insertion
 Insert the maximum CPEs during file compilation.
 
@@ -192,11 +168,6 @@ Supported Versions:
 * DOCSIS 1.0, 1.1, 2.0, 3.0, 3.1
 * PacketCable 1.0, 1.5, 2.0
 * DPoE 1.0, 2.0
-
-### SNMP4J License
-Use this license for SNMP OID Name resolution.
-     
-     -s4j,--snmp4j <filename>
 
 ### TFTP Server Insertion
 Add this TFTP server during file compilation. For IPv4 use this format for the argument: **v4=<server address>**. For IPv6 use this format for the argument: **v6=<server address>**. Both address versions can be inserted simultaneously (space delimited).
