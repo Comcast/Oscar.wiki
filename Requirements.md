@@ -15,6 +15,9 @@ Tested: Windows, Linux and Mac
 * SNMP4J 2.3.0
 * SQLite-JDBC 3.7.15-M1
 * Zip4J 1.3.2
+* JacksonAnnotations 2.5.0
+* JacksonCore 2.5.0
+* JacksonDatabind 2.5.3
 
 ### Binaries
 
