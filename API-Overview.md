@@ -66,5 +66,4 @@
 		
 		System.out.println(cfe.toPrettyPrint(ConfigurationFileExport.EXPORT_FOUND_TLV));
 
-
-Further API Examples can be found at: https://github.com/Comcast/Oscar/tree/master/src/com/comcast/oscar/examples/api 
+[API Examples](https://github.com/Comcast/Oscar/tree/master/src/com/comcast/oscar/examples/api )
