@@ -4,7 +4,7 @@ OSCAR does **NOT** require NetSNMP, but if you desire to translate Dotted OIDs t
 
 [Download NetSNMP Binaries for your OS](http://sourceforge.net/projects/net-snmp/files/net-snmp%20binaries/5.7-binaries/)
 
-### NetSNMP DOCSIS & PacketCable MIB
+### DOCSIS & PacketCable MIBs
 
 Unzip [mibs.zip](https://comcast.github.io/Oscar/mibs/mibs.zip) in the same install directory as oscar.jar
 
