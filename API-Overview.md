@@ -1,3 +1,6 @@
+
+###[**API Examples**](https://github.com/Comcast/Oscar/tree/master/src/com/comcast/oscar/examples/api )
+
 ### Edit Docsis File from Binary
 
 		/*DOCSIS Configuration*/
@@ -66,4 +69,4 @@
 		
 		System.out.println(cfe.toPrettyPrint(ConfigurationFileExport.EXPORT_FOUND_TLV));
 
-[API Examples](https://github.com/Comcast/Oscar/tree/master/src/com/comcast/oscar/examples/api )
+
