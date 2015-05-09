@@ -213,7 +213,26 @@ Display the TLV description.
 
 Example:
 
-    java -jar oscar.jar -td 26.1        
+    java -jar oscar.jar -td 53.2.1
+
+	
+`	`
+	`SNMPv1v2cTransportAddress:`
+
+	`This sub-TLV specifies the Transport Address to use in conjunction with the `
+	`Transport Address Mask used by the CM to grant access to the SNMP entity querying the CM. `
+	`The CM MUST reject the configuration file if sub-TLV 53.2.1 is not present.`
+
+	`Note: Length is 6 bytes for IPv4 and 18 bytes for IPv6.`
+
+	`String Format:`
+
+	`0.0.0.0(0) = IPv4_Address(Port)`
+
+	`OR`
+
+	`XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX:XXXX(0) = IPv6_Address(Port)`
+	
 
 
 ### Current Version
