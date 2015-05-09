@@ -18,6 +18,6 @@ Tested: Windows, Linux and Mac
 * JacksonCore 2.5.0
 * JacksonDatabind 2.5.3
 
-### Binaries - [**See Requirements**](https://github.com/Comcast/Oscar/wiki/NetSNMP)
+### Net-SNMP Binaries - [**See Requirements**](https://github.com/Comcast/Oscar/wiki/NetSNMP)
 
 * [NetSNMP 5.7](http://sourceforge.net/projects/net-snmp/files/net-snmp%20binaries/5.7-binaries/)
