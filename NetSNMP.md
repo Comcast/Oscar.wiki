@@ -8,6 +8,8 @@ OSCAR does **NOT** require NetSNMP, but if you desire to translate Dotted OIDs t
 
 Unzip [mibs.zip](https://comcast.github.io/Oscar/mibs/mibs.zip) in the same install directory as oscar.jar
 
+[**Review MIBS**](https://github.com/Comcast/Oscar/tree/master/mibs/txt)
+
 ####**Dotted OID**
 
 `Snmp11 1.3.6.1.2.1.69.1.2.1.2.1 IpAddress "0.0.0.0";`
