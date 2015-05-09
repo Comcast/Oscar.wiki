@@ -5,4 +5,4 @@ Run the following command:
 This will create the following directories at the location of the JAR file:
 * certificates - Folder that contains Manunfactor and Co-Sign CVC
 * db - SQLite TLV dictionary (Provided)
-* mibs/txt - [Text MIBS DOCSIS and PacketCable Provided](https://comcast.github.io/Oscar/mibs/mibs.zip)
+* mibs/txt - [Text MIBS DOCSIS and PacketCable Download Required](https://comcast.github.io/Oscar/mibs/mibs.zip)
