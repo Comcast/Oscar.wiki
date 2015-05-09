@@ -6,7 +6,7 @@ Java HotSpot: JRE 1.5 Minimum
 
 Tested: Windows, Linux and Mac
 
-### API Packages
+### API Packages (Included in Build)
 
 * ANTLR 4.1
 * ApacheCommons 1.2
