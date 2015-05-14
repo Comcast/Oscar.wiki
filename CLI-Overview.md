@@ -243,4 +243,4 @@ Display current version.
 ### Display Hex
 Display the hex of the input file. Option t creates a newline at the start of every top level TLV (binary files only).
                                       
-    -x,--hex                                          
+    -x,--hex <t{oplevel}>                                          
