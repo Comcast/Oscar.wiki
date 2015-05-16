@@ -1,6 +1,6 @@
 ### Java
 
-Java HotSpot: JRE 1.5 Minimum
+Java HotSpot: JRE 1.5, 1.6 and 1.7
 
 ### Platforms
 
