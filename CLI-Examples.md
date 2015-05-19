@@ -28,7 +28,7 @@
 `java -jar oscar.jar -d -i docsis-template.bin -T v4=10.10.10.10`
 
 #### Add TFTP Server IPv6 Long and Short Form
-`java -jar oscar.jar -d -i docsis-template.bin -T v6=2001::1 `
+`java -jar oscar.jar -d -i docsis-template.bin -T v6=2001::1`
 `java -jar oscar.jar -d -i docsis-template.bin -T v6=2001:558:ff2e:a92e:221:9bff:fe99:c7a0` 
 
 #### Add TLV - i.e. UpStream ChannelID
@@ -54,7 +54,7 @@
 
 `java -jar oscar.jar --key key.txt --bulk txt input output -df 723000000`
 
-##### Get TLV Definition - DestinationMACAddress	 /* TLV: [22.10.1]*/
+#### Get TLV Definition - DestinationMACAddress	 /* TLV: [22.10.1]*/
 `java -jar oscar.jar -td 22.10.1`
 
 #### HEX Dump
