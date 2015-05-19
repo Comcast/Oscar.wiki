@@ -60,12 +60,13 @@
 
 		java -jar oscar.jar -s p 2.0 -dm digitMap.txt -c -i pktcbl-2.0.bin -o pktcbl-2.0-DM.bin
 
+
+# UTILITIES
+
 #### Display DigitMap
 
 		java -jar oscar.jar -ddm -i pktcbl-2.0-DM.bin
 
-
-# UTILITIES
 #### Bulk Compiling
 
 		java -jar oscar.jar --key key.txt --bulk txt input output -df 723000000
