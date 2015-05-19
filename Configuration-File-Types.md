@@ -23,5 +23,9 @@
 	PacketCable-2.0 {
 	
 	}
+
+### DataTypes
+
+[Configuration File Data Types](https://github.com/Comcast/Oscar/wiki/TLV-Dictionary#datatype-selection)
 	
 	
