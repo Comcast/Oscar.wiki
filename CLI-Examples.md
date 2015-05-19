@@ -29,6 +29,7 @@
 
 #### Add TFTP Server IPv6 Long and Short Form
 `java -jar oscar.jar -s d 3 -d -i docsis.bin -T v6=2001::1`
+
 `java -jar oscar.jar -s d 3 -d -i docsis.bin -T v6=2001:558:ff2e:a92e:221:9bff:fe99:c7a0` 
 
 #### Add TLV - i.e. UpStream ChannelID
