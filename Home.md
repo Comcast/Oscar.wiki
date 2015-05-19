@@ -1,7 +1,7 @@
-### Welcome to the OSCAR - OpenSource Cablemodem file AssembleR wiki!
+### OSCAR - OpenSource Cablemodem file AssembleR Wiki!
 
 ### Introduction
-OSCAR is a Java-based CableLabs&reg; Configuration File Builder API for DOCSIS&reg;, PacketCable&trade; and DPoE&trade; files.
+OSCAR is a Java-based CableLabs&reg; Configuration File Builder API for DOCSIS&reg;, PacketCable&trade; and DPoE&trade;
 
 ### Information
 * [Requirements](https://github.com/Comcast/Oscar/wiki/Requirements)
