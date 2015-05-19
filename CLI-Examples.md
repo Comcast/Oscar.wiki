@@ -50,6 +50,47 @@
 
 		java -jar oscar.jar -d -s d 3 -i docsis.bin -t 020101
 
+# DPoE
+
+#### Create DPoE Template File
+
+		java -jar oscar.jar -s de -ftd > dpoe.txt
+
+#### Text To Binary
+
+		java -jar oscar.jar -c -i dpoe.txt -o dpoe.bin
+
+#### Binary to Text
+
+		java -jar oscar.jar -de -s d 3 -i dpoe.bin -o dpoe.txt
+
+#### Binary To Text -> Add OID and Display
+
+		java -jar oscar.jar -d -s de -i dpoe.bin -OID [sysContact.0][1234567890][OctetString]
+
+#### Add CVC Co-Sign Certificate
+
+		java -jar oscar.jar -d -s de -i dpoe.bin -cvc c=COCVC.der
+
+#### Binary To Text -> Add CVC Manufacture Certificate
+
+		java -jar oscar.jar -d -s de -i dpoe.bin -cvc m=MANFUFACTURE-CVC.der
+
+#### Binary To Text -> Add Software Download Filename
+
+		java -jar oscar.jar -d -s de -i dpoe.bin -f FirmwareName.bin
+
+#### Add TFTP Server Address IPv4
+
+		java -jar oscar.jar -d -s de -i dpoe.bin -T v4=10.10.10.10
+
+#### Add TFTP Server IPv6 Long and Short Form
+
+		java -jar oscar.jar -d -s de -i dpoe.bin -T v6=2001::1
+
+		java -jar oscar.jar -d -s de -i dpoe.bin -T v6=2001:558:ff2e:a92e:221:9bff:fe99:c7a0 
+
+
 # PacketCable 2.0
 
 #### Create Packet Cable Template File
