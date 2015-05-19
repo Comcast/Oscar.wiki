@@ -1,7 +1,7 @@
-#### Create Directories - Initial Installation
+# Initial Installation
 `java -jar oscar.jar`
 
-#  DOCSIS                                         
+# DOCSIS                                         
 
 #### Create DOCSIS Template File
 `java -jar oscar.jar -s docsis -ftd > docsis-template.txt`
