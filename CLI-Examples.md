@@ -4,33 +4,42 @@
 # DOCSIS                                         
 
 #### Create DOCSIS Template File
-`java -jar oscar.jar -s d 3 -ftd > docsis.txt`
+
+		`java -jar oscar.jar -s d 3 -ftd > docsis.txt`
 
 #### Encode Text -> Binary - Add SharedSecret Key
-`java -jar oscar.jar -s d 3 --key key.txt -c -i docsis.txt -o docsis.bin`
+
+		`java -jar oscar.jar -s d 3 --key key.txt -c -i docsis.txt -o docsis.bin`
 
 #### Decompile Binary to Text -> Add OID and Display
-`java -jar oscar.jar -d -i docsis.bin -OID [sysContact.0][1234567890][OctetString]`
+
+		`java -jar oscar.jar -d -i docsis.bin -OID [sysContact.0][1234567890][OctetString]`
 
 #### Add Downstream Frequency and Display
-`java -jar oscar.jar -s d 3 -d -i docsis.bin -df 723000000`
+
+		`java -jar oscar.jar -s d 3 -d -i docsis.bin -df 723000000`
 
 #### Add CVC Co-Sign Certificate
-`java -jar oscar.jar -s d 3 -d -i docsis.bin -cvc c=COCVC.der`
+
+		`java -jar oscar.jar -s d 3 -d -i docsis.bin -cvc c=COCVC.der`
 
 #### Add CVC Manufacture Certificate
-`java -jar oscar.jar -s d 3 -d -i docsis.bin -cvc m=MANFUFACTURE-CVC.der`
+
+		`java -jar oscar.jar -s d 3 -d -i docsis.bin -cvc m=MANFUFACTURE-CVC.der`
 
 #### Add Software Download Filename
-`java -jar oscar.jar -s d 3 -d -i docsis.bin -f FirmwareName.bin`
+
+		`java -jar oscar.jar -s d 3 -d -i docsis.bin -f FirmwareName.bin`
 
 #### Add TFTP Server Address IPv4
-`java -jar oscar.jar -s d 3 -d -i docsis.bin -T v4=10.10.10.10`
+
+		`java -jar oscar.jar -s d 3 -d -i docsis.bin -T v4=10.10.10.10`
 
 #### Add TFTP Server IPv6 Long and Short Form
-`java -jar oscar.jar -s d 3 -d -i docsis.bin -T v6=2001::1`
 
-`java -jar oscar.jar -s d 3 -d -i docsis.bin -T v6=2001:558:ff2e:a92e:221:9bff:fe99:c7a0` 
+		`java -jar oscar.jar -s d 3 -d -i docsis.bin -T v6=2001::1`
+
+		`java -jar oscar.jar -s d 3 -d -i docsis.bin -T v6=2001:558:ff2e:a92e:221:9bff:fe99:c7a0` 
 
 #### Add TLV - i.e. UpStream ChannelID
 `java -jar oscar.jar -s d 3 -d -i docsis.bin -t 020101`
