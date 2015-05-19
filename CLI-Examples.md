@@ -24,7 +24,7 @@
 
 		java -jar oscar.jar -d -s d 3 -i docsis.bin -df 723000000
 
-#### Add CVC Co-Sign Certificate
+#### Binary To Text -> Add CVC Co-Sign Certificate
 
 		java -jar oscar.jar -d -s d 3 -i docsis.bin -cvc c=COCVC.der
 
@@ -40,7 +40,7 @@
 
 		java -jar oscar.jar -d -s d 3 -i docsis.bin -T v4=10.10.10.10
 
-#### Add TFTP Server IPv6 Long and Short Form
+#### Binary To Text -> Add TFTP Server IPv6 Long and Short Form
 
 		java -jar oscar.jar -s d 3 -d -i docsis.bin -T v6=2001::1
 
@@ -68,7 +68,7 @@
 
 		java -jar oscar.jar -d -s de -i dpoe.bin -OID [sysContact.0][1234567890][OctetString]
 
-#### Add CVC Co-Sign Certificate
+#### Binary To Text -> Add CVC Co-Sign Certificate
 
 		java -jar oscar.jar -d -s de -i dpoe.bin -cvc c=COCVC.der
 
@@ -80,11 +80,11 @@
 
 		java -jar oscar.jar -d -s de -i dpoe.bin -f FirmwareName.bin
 
-#### Add TFTP Server Address IPv4
+#### Binary To Text -> Add TFTP Server Address IPv4
 
 		java -jar oscar.jar -d -s de -i dpoe.bin -T v4=10.10.10.10
 
-#### Add TFTP Server IPv6 Long and Short Form
+#### Binary To Text -> Add TFTP Server IPv6 Long and Short Form
 
 		java -jar oscar.jar -d -s de -i dpoe.bin -T v6=2001::1
 
@@ -105,7 +105,7 @@
 
 		java -jar oscar.jar -d -s p 2.0 -i pktcbl-2.0.bin -o pktcbl-2.0.txt
 
-#### Add DigitMap
+#### Binary To Text -> Add DigitMap
 
 		java -jar oscar.jar -s p 2.0 -dm digitMap.txt -c -i pktcbl-2.0.bin -o pktcbl-2.0-DM.bin
 
