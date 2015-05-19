@@ -4,35 +4,35 @@
 # DOCSIS                                         
 
 #### Create DOCSIS Template File
-`java -jar oscar.jar -s docsis -ftd > docsis-template.txt`
+`java -jar oscar.jar -s docsis 3 -ftd > docsis-template.txt`
 
 #### Encode Text -> Binary - Add SharedSecret Key
-`java -jar oscar.jar --key key.txt -c -i docsis-template.txt -o docsis-template.bin`
+`java -jar oscar.jar -s docsis 3 --key key.txt -c -i docsis-template.txt -o docsis-template.bin`
 
 #### Decompile Binary to Text -> Add OID and Display
-`java -jar oscar.jar -d -i docsis-template.bin -OID [sysContact.0][1234567890][OctetString] [sysContact.1][1234567890][OctetString]`
+`java -jar oscar.jar -d -i docsis-template.bin -OID [sysContact.0][1234567890][OctetString]`
 
 #### Add Downstream Frequency and Display
-`java -jar oscar.jar -d -i docsis-template.bin -df 723000000`
+`java -jar oscar.jar -s docsis 3 -d -i docsis-template.bin -df 723000000`
 
 #### Add CVC Co-Sign Certificate
-`java -jar oscar.jar -d -i docsis-template.bin -cvc c=COCVC.der`
+`java -jar oscar.jar -s docsis 3 -d -i docsis-template.bin -cvc c=COCVC.der`
 
 #### Add CVC Manufacture Certificate
-`java -jar oscar.jar -d -i docsis-template.bin -cvc m=MANFUFACTURE-CVC.der`
+`java -jar oscar.jar -s docsis 3 -d -i docsis-template.bin -cvc m=MANFUFACTURE-CVC.der`
 
 #### Add Software Download Filename
-`java -jar oscar.jar -d -i docsis-template.bin -f FirmwareName.bin`
+`java -jar oscar.jar -s docsis 3 -d -i docsis-template.bin -f FirmwareName.bin`
 
 #### Add TFTP Server Address IPv4
-`java -jar oscar.jar -d -i docsis-template.bin -T v4=10.10.10.10`
+`java -jar oscar.jar -s docsis 3 -d -i docsis-template.bin -T v4=10.10.10.10`
 
 #### Add TFTP Server IPv6 Long and Short Form
-`java -jar oscar.jar -d -i docsis-template.bin -T v6=2001::1`
-`java -jar oscar.jar -d -i docsis-template.bin -T v6=2001:558:ff2e:a92e:221:9bff:fe99:c7a0` 
+`java -jar oscar.jar -s docsis 3 -d -i docsis-template.bin -T v6=2001::1`
+`java -jar oscar.jar -s docsis 3 -d -i docsis-template.bin -T v6=2001:558:ff2e:a92e:221:9bff:fe99:c7a0` 
 
 #### Add TLV - i.e. UpStream ChannelID
-`java -jar oscar.jar -d -i docsis-template.bin -t 020101`
+`java -jar oscar.jar -s docsis 3 -d -i docsis-template.bin -t 020101`
 
 # PacketCable 2.0
 
@@ -51,7 +51,6 @@
 
 # UTILITIES
 #### Bulk Compiling
-
 `java -jar oscar.jar --key key.txt --bulk txt input output -df 723000000`
 
 #### Get TLV Definition - DestinationMACAddress	 /* TLV: [22.10.1]*/
