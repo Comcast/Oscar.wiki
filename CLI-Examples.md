@@ -69,7 +69,7 @@
 
 #### Bulk Compiling
 
-		java -jar oscar.jar --key key.txt --bulk txt input output -df 723000000
+		java -jar oscar.jar s d 3 --key key.txt --bulk txt InputDirectory OutputDirectory -df 723000000
 
 #### Get TLV Definition - DestinationMACAddress	 /* TLV: [22.10.1]*/
 
