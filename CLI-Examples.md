@@ -58,3 +58,5 @@
 
 #### HEX Dump
 `java -jar oscar.jar -x -i pktcbl-2.0-DigitMap.bin`
+
+`java -jar oscar.jar -hex t -i docsis-template.bin`
