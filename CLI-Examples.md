@@ -8,11 +8,15 @@
 
 		java -jar oscar.jar -s d 3 -ftd > docsis.txt
 
-#### Encode Text -> Binary - Add SharedSecret Key
+#### Text To Binary
 
 		java -jar oscar.jar -s d 3 --key key.txt -c -i docsis.txt -o docsis.bin
 
-#### Decompile Binary to Text -> Add OID and Display
+#### Binary to Text
+
+		java -jar oscar.jar -d -i docsis.bin -o docsis.txt
+
+#### Binary To Text -> Add OID and Display
 
 		java -jar oscar.jar -d -i docsis.bin -OID [sysContact.0][1234567890][OctetString]
 
@@ -55,6 +59,10 @@
 #### Text To Binary
 
 		java -jar oscar.jar -s p 2.0 -c -i pktcbl-2.0.txt -o pktcbl-2.0.bin
+
+#### Text To Binary
+
+		java -jar oscar.jar -s p 2.0 -d -i pktcbl-2.0.bin -o pktcbl-2.0.txt
 
 #### Add DigitMap
 
