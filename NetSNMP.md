@@ -4,6 +4,12 @@ OSCAR does **NOT** require NetSNMP, but if you desire to translate Dotted OIDs t
 
 [Download NetSNMP Binaries for your OS](http://sourceforge.net/projects/net-snmp/files/net-snmp%20binaries/5.7-binaries/)
 
+##**Caveat**
+
+When using OSCAR for the first time with NetSNMP, there is a performance hit, a system call is required to the snmptranslate application for OID lookups.  As each time you use OSCAR, a DB mapping of the Dotted-OID <=> Textual-OID is created, this will reduce the lookup time by by-passing snmptranslate.
+
+This file is located in **db/DottedTextualNetSNMPMap.json**
+
 ***
 
 ## DOCSIS & PacketCable MIBs
@@ -84,10 +90,3 @@ The OCTET STRING type represents arbitrary binary or textual data. Although the 
 
 `Snmp11 docsDevNmAccessInterfaces.1 HexString "40:00"`
 
-***
-
-##**Caveat**
-
-When using OSCAR for the first time with NetSNMP, there is a performance hit, a system call is required to the snmptranslate application for OID lookups.  As each time you use OSCAR, a DB mapping of the Dotted-OID <=> Textual-OID is created, this will reduce the lookup time by by-passing snmptranslate.
-
-This file is located in **db/DottedTextualNetSNMPMap.json**
