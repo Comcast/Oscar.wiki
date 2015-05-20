@@ -18,25 +18,29 @@ Unzip [mibs.zip](https://comcast.github.io/Oscar/mibs/mibs.zip) in the same inst
 
 `Snmp11 docsDevNmAccessIp.1 IpAddress "0.0.0.0";` 
 
-####**Data Types**
+###**Data Types**
 
 [RFC-2578](http://tools.ietf.org/html/rfc2578#section-7.1.6)
 
-#####**COUNTER32** 
+####**COUNTER32** 
 
 Counter32
 
 The Counter32 type represents a non-negative integer which monotonically increases until it reaches a maximum value of 2^32-1 (4294967295 decimal), when it wraps around and starts increasing again from zero.
 
-**COUNTER64** 
+####**COUNTER64**
+
+The Counter64 type represents a non-negative integer which monotonically increases until it reaches a maximum value of 2^64-1 (18446744073709551615 decimal), when it wraps around and starts increasing again from zero. 
 
 Counter64
 
-**GAUGE32** 
+####**GAUGE32**
+
+The Gauge32 type represents a non-negative integer, which may increase or decrease, but shall never exceed a maximum value, nor fall below a minimum value.  The maximum value can not be greater than 2^32-1 (4294967295 decimal), and the minimum value can not be smaller than 0.  
 
 Gauge32
 
-**INTEGER32 and INTEGER** 
+####**INTEGER32 and INTEGER** 
 
 The Integer32 type represents integer-valued information between -2^31 and 2^31-1 inclusive (-2147483648 to 2147483647 decimal).  This type is indistinguishable from the INTEGER type.  Both the INTEGER and Integer32 types may be sub-typed to be more constrained than the Integer32 type. 
 
@@ -44,29 +48,29 @@ The INTEGER type (but not the Integer32 type) may also be used to represent inte
 
 	`Snmp11 docsDevNmAccessControl.1 Integer32 "3";`
 
-**TIMETICKS** 
+####**TIMETICKS** 
 
 TimeTicks
 
 This represents a non-negative integer which specifies the elapsed time between two events, in units of hundredth of a second. The range is 0 to 2e32 - 1
 
-**IPADDRESS** 
+####**IPADDRESS** 
 
 The IpAddress type represents a 32-bit internet address.  It is represented as an OCTET STRING of length 4, in network byte-order.
 
 	`Snmp11 docsDevNmAccessIp.1 IpAddress "0.0.0.0";`
 
-**OCTETSTRING**
+####**OCTETSTRING**
 
 The OCTET STRING type represents arbitrary binary or textual data. Although the SMI-specified size limitation for this type is 65535 octets, MIB designers should realize that there may be implementation and interoperability limitations for sizes in excess of 255 octets. 
 
 	`Snmp11 docsDevNmAccessCommunity.1 OctetString "ReadWrite";`
 
-**HEXSTRING** 
+####**HEXSTRING** 
 
 	`Snmp11 docsDevNmAccessInterfaces.1 HexString "40:00"`
 
-####**Caveat**
+###**Caveat**
 
 When using OSCAR for the first time with NetSNMP, there is a performance hit, a system call is required to the snmptranslate application for OID lookups.  As each time you use OSCAR, a DB mapping of the Dotted-OID <=> Textual-OID is created, this will reduce the lookup time by by-passing snmptranslate.
 
