@@ -30,7 +30,7 @@ Unzip [mibs.zip](https://comcast.github.io/Oscar/mibs/mibs.zip) in the same inst
 
 ##**Data Types Mapping of the SYNTAX clause**
 
-[**Source: RFC-2578**](http://tools.ietf.org/html/rfc2578#section-7.1.6)
+[**Source: RFC-2578**](http://tools.ietf.org/html/rfc2578)
 
 ####**COUNTER32** 
 
