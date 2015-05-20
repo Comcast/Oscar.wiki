@@ -2,7 +2,7 @@
 
 Edit File: **[Grammar File](https://github.com/Comcast/Oscar/blob/master/ANTLR/grammar/tlv.g4)** to modify or add keywords
 
-* CAUTION: Modifying tlv.g4 MAY affect  **[TlvConfigurationFileParser.java](https://github.com/Comcast/Oscar/blob/master/src/com/comcast/oscar/parser/TlvConfigurationFileParser.java)**
+* CAUTION: Modifying tlv.g4 **MAY** affect  **[TlvConfigurationFileParser.java](https://github.com/Comcast/Oscar/blob/master/src/com/comcast/oscar/parser/TlvConfigurationFileParser.java)**
 
 
 #### Run ANTLR Code Gen
