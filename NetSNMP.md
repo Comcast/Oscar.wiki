@@ -28,6 +28,16 @@ Unzip [mibs.zip](https://comcast.github.io/Oscar/mibs/mibs.zip) in the same inst
 
 ***
 
+##**Snmp11 vs. Snmp64**
+
+**Snmp11** encodes a ASN.1 Basic Rule Encoding as part of a SNMP SET encapsulated using TLV Type 11.  The total byte length is less than 256 or 1 byte.
+
+**Snmp64** encodes a ASN.1 Basic Rule Encoding as part of a SNMP SET encapsulated using TLV Type 64.  The total byte length is less than 65535 or 2 bytes.
+
+Typical Usage is reserved to PacketCable setting the DigitMap configuration
+
+***
+
 ##**Data Types Mapping of the SYNTAX clause**
 
 ####[**Source: RFC-2578**](http://tools.ietf.org/html/rfc2578)
