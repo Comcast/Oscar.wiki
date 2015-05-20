@@ -88,5 +88,7 @@ The OCTET STRING type represents arbitrary binary or textual data. Although the 
 
 ####**HEXSTRING** 
 
+HexString is not a primitive datatype for SNMP, but it is used many time when the OID definition required a ByteArray representation of data 
+
 `Snmp11 docsDevNmAccessInterfaces.1 HexString "40:00"`
 
