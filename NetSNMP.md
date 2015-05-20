@@ -92,3 +92,24 @@ HexString is not a primitive datatype for SNMP, but it is used many time when th
 
 `Snmp11 docsDevNmAccessInterfaces.1 HexString "40:00"`
 
+***
+
+##**Unsupported Syntax**
+
+####**UNSIGNED32**
+
+The Unsigned32 type represents integer-valued information between 0 and 2^32-1 inclusive (0 to 4294967295 decimal).
+
+Not Supported at this time
+
+####**OBJECT IDENTIFIER**
+
+The OBJECT IDENTIFIER type represents administratively assigned names.  Any instance of this type may have at most 128 sub- identifiers.  Further, each sub-identifier must not exceed the value 2^32-1 (4294967295 decimal).
+
+Not Supported at this time
+
+####**OPAQUE**
+
+The Opaque type is provided solely for backward-compatibility, and shall not be used for newly-defined object types.
+
+Not Supported at this time
