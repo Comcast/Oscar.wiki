@@ -18,11 +18,11 @@ Unzip [mibs.zip](https://comcast.github.io/Oscar/mibs/mibs.zip) in the same inst
 
 `Snmp11 docsDevNmAccessIp.1 IpAddress "0.0.0.0";` 
 
-####**Data Types**####
+####**Data Types**
 
 [RFC-2578](http://tools.ietf.org/html/rfc2578#section-7.1.6)
 
-**COUNTER32** 
+#####**COUNTER32** 
 
 Counter32
 
@@ -42,7 +42,7 @@ The Integer32 type represents integer-valued information between -2^31 and 2^31-
 
 The INTEGER type (but not the Integer32 type) may also be used to represent integer-valued information as named-number enumerations. In this case, only those named-numbers so enumerated may be present as a value.  Note that although it is recommended that enumerated values start at 1 and be numbered contiguously, any valid value for Integer32 is allowed for an enumerated value and, further, enumerated values needn't be contiguously assigned.
 
-	Snmp11 docsDevNmAccessControl.1 Integer32 "3";
+	`Snmp11 docsDevNmAccessControl.1 Integer32 "3";`
 
 **TIMETICKS** 
 
@@ -54,15 +54,17 @@ This represents a non-negative integer which specifies the elapsed time between 
 
 The IpAddress type represents a 32-bit internet address.  It is represented as an OCTET STRING of length 4, in network byte-order.
 
-	Snmp11 docsDevNmAccessIp.1 IpAddress "0.0.0.0";
+	`Snmp11 docsDevNmAccessIp.1 IpAddress "0.0.0.0";`
 
-**OCTETSTRING** 
+**OCTETSTRING**
 
-	Snmp11 docsDevNmAccessCommunity.1 OctetString "ReadWrite";
+The OCTET STRING type represents arbitrary binary or textual data. Although the SMI-specified size limitation for this type is 65535 octets, MIB designers should realize that there may be implementation and interoperability limitations for sizes in excess of 255 octets. 
+
+	`Snmp11 docsDevNmAccessCommunity.1 OctetString "ReadWrite";`
 
 **HEXSTRING** 
 
-	Snmp11 docsDevNmAccessInterfaces.1 HexString "40:00"
+	`Snmp11 docsDevNmAccessInterfaces.1 HexString "40:00"`
 
 ####**Caveat**
 
