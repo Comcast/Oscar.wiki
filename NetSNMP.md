@@ -46,13 +46,13 @@ This is not a typical set for an OID
 
 Syntax: Gauge32
 
-
-
-####**INTEGER32 and INTEGER** 
+####**INTEGER and INTEGER32** 
 
 The Integer32 type represents integer-valued information between -2^31 and 2^31-1 inclusive (-2147483648 to 2147483647 decimal).  This type is indistinguishable from the INTEGER type.  Both the INTEGER and Integer32 types may be sub-typed to be more constrained than the Integer32 type. 
 
 The INTEGER type (but not the Integer32 type) may also be used to represent integer-valued information as named-number enumerations. In this case, only those named-numbers so enumerated may be present as a value.  Note that although it is recommended that enumerated values start at 1 and be numbered contiguously, any valid value for Integer32 is allowed for an enumerated value and, further, enumerated values needn't be contiguously assigned.
+
+`Snmp11 docsDevNmAccessControl.1 Integer "3";`
 
 `Snmp11 docsDevNmAccessControl.1 Integer32 "3";`
 
