@@ -1,10 +1,10 @@
-### NetSNMP v5.7
+## NetSNMP v5.7
 
 OSCAR does **NOT** require NetSNMP, but if you desire to translate Dotted OIDs to Textual OIDs you will need to install NetSNMP
 
 [Download NetSNMP Binaries for your OS](http://sourceforge.net/projects/net-snmp/files/net-snmp%20binaries/5.7-binaries/)
 
-### DOCSIS & PacketCable MIBs
+## DOCSIS & PacketCable MIBs
 
 Unzip [mibs.zip](https://comcast.github.io/Oscar/mibs/mibs.zip) in the same install directory as oscar.jar
 
@@ -18,7 +18,7 @@ Unzip [mibs.zip](https://comcast.github.io/Oscar/mibs/mibs.zip) in the same inst
 
 `Snmp11 docsDevNmAccessIp.1 IpAddress "0.0.0.0";` 
 
-###**Data Types**
+##**Data Types**
 
 [**Source: RFC-2578**](http://tools.ietf.org/html/rfc2578#section-7.1.6)
 
@@ -70,7 +70,7 @@ The OCTET STRING type represents arbitrary binary or textual data. Although the 
 
 `Snmp11 docsDevNmAccessInterfaces.1 HexString "40:00"`
 
-###**Caveat**
+##**Caveat**
 
 When using OSCAR for the first time with NetSNMP, there is a performance hit, a system call is required to the snmptranslate application for OID lookups.  As each time you use OSCAR, a DB mapping of the Dotted-OID <=> Textual-OID is created, this will reduce the lookup time by by-passing snmptranslate.
 
