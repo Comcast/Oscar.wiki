@@ -113,3 +113,9 @@ Not Supported at this time
 The Opaque type is provided solely for backward-compatibility, and shall not be used for newly-defined object types.
 
 Not Supported at this time
+
+***
+
+###**Syntax API**
+
+[BERService](https://github.com/Comcast/Oscar/blob/master/src/com/comcast/oscar/ber/BERService.java)
