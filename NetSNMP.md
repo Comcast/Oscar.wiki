@@ -24,21 +24,29 @@ Unzip [mibs.zip](https://comcast.github.io/Oscar/mibs/mibs.zip) in the same inst
 
 ####**COUNTER32** 
 
-Counter32
-
 The Counter32 type represents a non-negative integer which monotonically increases until it reaches a maximum value of 2^32-1 (4294967295 decimal), when it wraps around and starts increasing again from zero.
+
+This is not a typical set for an OID
+
+Syntax: Counter32
 
 ####**COUNTER64**
 
 The Counter64 type represents a non-negative integer which monotonically increases until it reaches a maximum value of 2^64-1 (18446744073709551615 decimal), when it wraps around and starts increasing again from zero. 
 
-Counter64
+This is not a typical set for an OID
+
+Syntax: Counter64
 
 ####**GAUGE32**
 
 The Gauge32 type represents a non-negative integer, which may increase or decrease, but shall never exceed a maximum value, nor fall below a minimum value.  The maximum value can not be greater than 2^32-1 (4294967295 decimal), and the minimum value can not be smaller than 0.  
 
-Gauge32
+This is not a typical set for an OID
+
+Syntax: Gauge32
+
+
 
 ####**INTEGER32 and INTEGER** 
 
@@ -50,9 +58,11 @@ The INTEGER type (but not the Integer32 type) may also be used to represent inte
 
 ####**TIMETICKS** 
 
-TimeTicks
-
 This represents a non-negative integer which specifies the elapsed time between two events, in units of hundredth of a second. The range is 0 to 2e32 - 1
+
+This is not a typical set for an OID
+
+Syntax: TimeTicks
 
 ####**IPADDRESS** 
 
