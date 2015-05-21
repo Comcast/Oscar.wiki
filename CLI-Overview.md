@@ -129,6 +129,21 @@ Example:
 
     java -jar oscar.jar -c -i input.txt -o output.bin -m 5
 
+### Merge Bulk Build
+Merge multiple text files from directories into one binary. Output directory and b{inary}/t{ext} are optional. Diagram: https://github.com/Comcast/Oscar/wiki/Template-Merge-Bulk-Build
+
+    -mbb,--mergebulkbuild <input dirs> <o=<output dir>> <b{inary}/t{ext}>
+
+Example:
+
+* To text
+
+        -mbb inputDirectoryModel inputDirectoryTier inputDirectoryCPE o=outputDirectory t
+
+* To binary
+
+        -mbb inputDirectoryModel inputDirectoryTier inputDirectoryCPE o=outputDirectory b
+
 ### Output File
 Compile the input file to this output file.
         
