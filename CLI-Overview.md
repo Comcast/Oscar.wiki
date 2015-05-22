@@ -40,7 +40,7 @@ Examples:
 ### Decompile
 Decompile binary to text. 
 Option v for full TLV defaults display.
-Option d to display Dotted OID for SNMP
+Option d to display Dotted OID for SNMP.
 Option s to suppress TLV: [x.x] from Configuration            
 
     -d,--decompile <v{erbose}> <d{otted}> <s{uppress}>
@@ -186,6 +186,16 @@ Supported Versions:
 * DOCSIS 1.0, 1.1, 2.0, 3.0, 3.1
 * PacketCable 1.0, 1.5, 2.0
 * DPoE 1.0, 2.0
+
+### Translate
+Get the description of an OID. 
+
+    -tr,--translate <OID>
+
+Eamples: 
+
+    -tr docsDev OR -tr 1.3.6.1.2.1.69.
+
 
 ### TFTP Server Insertion
 Add this TFTP server during file compilation. For IPv4 use this format for the argument: **v4=<server address>**. For IPv6 use this format for the argument: **v6=<server address>**. Both address versions can be inserted simultaneously (space delimited).
