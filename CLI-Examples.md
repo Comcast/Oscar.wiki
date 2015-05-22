@@ -118,7 +118,11 @@
 
 #### Bulk Compiling
 
-		java -jar oscar.jar -s d 3 --key key.txt --bulk txt InputDirectory OutputDirectory -df 723000000
+		java -jar oscar.jar -s d 3 --key key.txt --bulk txt InputDir OutputDir -df 723000000
+
+#### Merge Building
+
+		java -jar oscar.jar -s d 3 --key key.txt -mbb InputDir1 InputDir2 InputDir3 o=OutputDir b
 
 #### Get TLV Definition - DestinationMACAddress	 /* TLV: [22.10.1]*/
 
