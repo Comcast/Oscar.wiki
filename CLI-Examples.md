@@ -104,3 +104,9 @@
 		java -jar oscar.jar -x -i pktcbl-2.0-DigitMap.bin
 
 		java -jar oscar.jar -hex t -i docsis.bin
+
+#### Snmptranslate
+
+		java -jar oscar.jar -tr docsDev
+
+		java -jar oscar.jar -tr 1.3.6.1.2.1.69
