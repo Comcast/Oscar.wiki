@@ -91,9 +91,13 @@
 
 		java -jar oscar.jar -s d 3 --key key.txt --bulk txt InputDir OutputDir -df 723000000
 
-#### Merge Building
+#### Merge Building -> Binary (Extension is optional and can be anything)
 
-		java -jar oscar.jar -s d 3 --key key.txt -mbb InputDir1 InputDir2 InputDir3 o=OutputDir b
+		java -jar oscar.jar -s d 3 --key key.txt -mbb InputDir1 InputDir2 InputDir3 o=OutputDir e=.bin b
+
+#### Merge Building -> Text (Extension is optional and can be anything)
+
+		java -jar oscar.jar -s d 3 --key key.txt -mbb InputDir1 InputDir2 InputDir3 o=OutputDir e=.txt b
 
 #### Get TLV Definition - DestinationMACAddress	 /* TLV: [22.10.1]*/
 
