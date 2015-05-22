@@ -194,7 +194,13 @@ Get the description of an OID.
 
 Eamples: 
 
-    -tr docsDev OR -tr 1.3.6.1.2.1.69.
+* From textual notation
+
+    -tr docsDev
+
+* From dotted notation
+
+    -tr 1.3.6.1.2.1.69.
 
 
 ### TFTP Server Insertion
