@@ -196,12 +196,11 @@ Eamples:
 
 * From textual notation
 
-    -tr docsDev
+        -tr docsDev
 
 * From dotted notation
 
-    -tr 1.3.6.1.2.1.69.
-
+        -tr 1.3.6.1.2.1.69.
 
 ### TFTP Server Insertion
 Add this TFTP server during file compilation. For IPv4 use this format for the argument: **v4=<server address>**. For IPv6 use this format for the argument: **v6=<server address>**. Both address versions can be inserted simultaneously (space delimited).
@@ -249,7 +248,6 @@ Example:
 
     java -jar oscar.jar -td 53.2.1
 
-	
 `	`
 	`SNMPv1v2cTransportAddress:`
 
