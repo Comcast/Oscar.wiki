@@ -16,6 +16,14 @@
 
 		java -jar oscar.jar -d -s d 3 -i docsis.bin -o docsis.txt
 
+#### Binary to Text -> Display all TLV default per specified Specification 
+
+		java -jar oscar.jar -d verbose -s d 3 -i docsis.bin -o docsis.txt
+
+#### Binary to Text -> Dotted OID Output
+
+		java -jar oscar.jar -d dotted -s d 3 -i docsis.bin -o docsis.txt
+
 #### Binary To Text -> Add OID and Display
 
 		java -jar oscar.jar -d -s d 3 -i docsis.bin -OID [sysContact.0][1234567890][OctetString]
