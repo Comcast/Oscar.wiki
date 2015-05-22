@@ -135,17 +135,17 @@ Example:
 ### Merge Bulk Build
 Merge multiple text files from directories into one binary. Output directory and b{inary}/t{ext} are optional. [Example Diagram](https://github.com/Comcast/Oscar/wiki/Template-Merge-Bulk-Build)
 
-    -mbb,--mergebulkbuild <input dirs> <o=<output dir>> <b{inary}/t{ext}>
+        -mbb,--mergebulkbuild <input dirs> <o=<output dir>> <e=<extension>> <b{inary}/t{ext}>
 
 Example:
 
 * To text
 
-        -mbb inputDirectoryModel inputDirectoryTier inputDirectoryCPE o=outputDirectory t
+        -mbb inputDirectoryModel inputDirectoryTier inputDirectoryCPE o=outputDirectory e=.txt t
 
 * To binary
 
-        -mbb inputDirectoryModel inputDirectoryTier inputDirectoryCPE o=outputDirectory b
+        -mbb inputDirectoryModel inputDirectoryTier inputDirectoryCPE o=outputDirectory e=.bin b
 
 ### Output File
 Compile the input file to this output file.
