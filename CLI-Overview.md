@@ -248,7 +248,6 @@ Example:
 
     java -jar oscar.jar -td 53.2.1
 
-`	`
 	`SNMPv1v2cTransportAddress:`
 
 	`This sub-TLV specifies the Transport Address to use in conjunction with the `
