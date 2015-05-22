@@ -39,10 +39,11 @@ Examples:
 
 ### Decompile
 Decompile binary to text. 
-Option v for full TLV display.
-Option d to display Dotted OID for SNMP            
+Option v for full TLV defaults display.
+Option d to display Dotted OID for SNMP
+Option s to suppress TLV: [x.x] from Configuration            
 
-    -d,--decompile <v{erbose}> <d{otted}>
+    -d,--decompile <v{erbose}> <d{otted}> <s{uppress}>
 
 ### Display Digitmap
 Display the DigitMap of the input file - PacketCable ONLY.
