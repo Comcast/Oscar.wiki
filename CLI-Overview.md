@@ -38,9 +38,11 @@ Examples:
         java -jar oscar.jar -c -i input.txt -o output.bin -cvc m=manufacturer.cvc c=cosigner.cvc
 
 ### Decompile
-Decompile binary to text. Option v for full TLV display.            
+Decompile binary to text. 
+Option v for full TLV display.
+Option d to display Dotted OID for SNMP            
 
-    -d,--decompile <v{erbose}>
+    -d,--decompile <v{erbose}> <d{otted}>
 
 ### Display Digitmap
 Display the DigitMap of the input file - PacketCable ONLY.
