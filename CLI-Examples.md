@@ -20,6 +20,10 @@
 
 		java -jar oscar.jar -d dotted -s d 3 -i docsis.bin -o docsis.txt
 
+#### Binary to Text -> Suppress `/*TLV: [x.x]*/`
+
+		java -jar oscar.jar -d suppress -s d 3 -i docsis.bin -o docsis.txt
+
 #### Binary To Text -> Add OID and Display
 
 		java -jar oscar.jar -d -s d 3 -i docsis.bin -OID [sysContact.0][1234567890][OctetString]
