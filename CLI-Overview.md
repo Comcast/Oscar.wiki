@@ -274,4 +274,9 @@ Display current version.
 ### Display Hex
 Display the hex of the input file. Option t creates a newline at the start of every top level TLV (binary files only).
                                       
-    -x,--hex <t{oplevel}>                                          
+    -x,--hex <t{oplevel}>
+
+#### Snmptranslate Get OID Description
+Display the description of a given Dotted or Textual OID from the MIB
+
+    -tr,--translate <OID>                                        
