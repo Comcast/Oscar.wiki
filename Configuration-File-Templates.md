@@ -1545,3 +1545,17 @@
 
 # Packet Cable
 
+	 PacketCable-X.X{
+		 SNMPv3NotificationReceiver	{
+			 SNMPv3NRIPv4Address;	 /* TLV: [38.1]*/
+			 SNMPv3NRUdpPortNumber;	 /* TLV: [38.2]*/
+			 SNMPv3NRTrapType;	 /* TLV: [38.3]*/
+			 SNMPv3NRTimeout;	 /* TLV: [38.4]*/
+			 SNMPv3NRRetries;	 /* TLV: [38.5]*/
+			 SNMPv3NRFilteringParameters;	 /* TLV: [38.6]*/
+			 SNMPv3NRSecurityName;	 /* TLV: [38.7]*/
+			 SNMPv3NRIPv6Address;	 /* TLV: [38.8]*/
+		}
+		 VendorSpecific;	 /* TLV: [43]*/
+		 TelephonyConfigFileBeginEnd;	 /* TLV: [254]*/
+	}
