@@ -1,4 +1,5 @@
-### Available in Release v2.1
+
+### [**CLI Example**](https://github.com/Comcast/Oscar/wiki/CLI-Examples#merge-building---binary-extension-is-optional-and-can-be-anything)
 
 **Below is an example using 3 Directories, but you can define N# directories**
 
