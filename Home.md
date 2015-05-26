@@ -17,4 +17,5 @@ OSCAR is a Java-based CableLabs&reg; Configuration File Builder API for DOCSIS&r
 * [NetSNMP](https://github.com/Comcast/Oscar/wiki/NetSNMP)
 * [Template Merge Bulk Build](https://github.com/Comcast/Oscar/wiki/Template-Merge-Bulk-Build)
 * [Configuration File Types](https://github.com/Comcast/Oscar/wiki/Configuration-File-Types)
+* [Configuration File Template](https://github.com/Comcast/Oscar/wiki/Configuration-File-Templates)
 
