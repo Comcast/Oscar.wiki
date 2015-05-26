@@ -1,5 +1,8 @@
-[DOCSIS](https://github.com/Comcast/Oscar/wiki/Configuration-File-Templates#docsis)
-[DPoE](https://github.com/Comcast/Oscar/wiki/Configuration-File-Templates#dpoe)
+[**DOCSIS**](https://github.com/Comcast/Oscar/wiki/Configuration-File-Templates#docsis)
+
+[**DPoE**](https://github.com/Comcast/Oscar/wiki/Configuration-File-Templates#dpoe)
+
+[**PacketCable**](https://github.com/Comcast/Oscar/wiki/Configuration-File-Templates#packet-cable)
 
 
 # DOCSIS
