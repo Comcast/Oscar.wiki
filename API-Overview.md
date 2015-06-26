@@ -1,6 +1,8 @@
 
 ###[**API Examples**](https://github.com/Comcast/Oscar/tree/master/src/com/comcast/oscar/examples/api )
 
+###[**API Development Examples**](https://github.com/Comcast/Oscar/tree/master/src/com/comcast/oscar/examples)
+
 ### Edit Docsis File from Binary
 
 		/*DOCSIS Configuration*/
