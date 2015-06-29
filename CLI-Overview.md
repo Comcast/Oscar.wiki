@@ -187,21 +187,6 @@ Supported Versions:
 * PacketCable 1.0, 1.5, 2.0
 * DPoE 1.0, 2.0
 
-### Translate
-Get the description of an OID. 
-
-    -tr,--translate <OID>
-
-Eamples: 
-
-* From textual notation
-
-        -tr docsDev
-
-* From dotted notation
-
-        -tr 1.3.6.1.2.1.69.
-
 ### TFTP Server Insertion
 Add this TFTP server during file compilation. For IPv4 use this format for the argument: **v4=<server address>**. For IPv6 use this format for the argument: **v6=<server address>**. Both address versions can be inserted simultaneously (space delimited).
              
@@ -279,4 +264,14 @@ Display the hex of the input file. Option t creates a newline at the start of ev
 #### Snmptranslate Get OID Description ([NetSNMP](https://github.com/Comcast/Oscar/wiki/NetSNMP) MUST be Installed)
 Display the description of a given Dotted or Textual OID from the MIB
 
-    -tr,--translate <OID>                                        
+    -tr,--translate <OID> 
+
+Examples: 
+
+* From textual notation
+
+        -tr docsDev
+
+* From dotted notation
+
+        -tr 1.3.6.1.2.1.69.                                       
