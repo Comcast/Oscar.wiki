@@ -276,7 +276,7 @@ Display the hex of the input file. Option t creates a newline at the start of ev
                                       
     -x,--hex <s{tring}> <t{oplevel}>
 
-#### Snmptranslate Get OID Description
+#### Snmptranslate Get OID Description ([NetSNMP](https://github.com/Comcast/Oscar/wiki/NetSNMP) MUST be Installed)
 Display the description of a given Dotted or Textual OID from the MIB
 
     -tr,--translate <OID>                                        
