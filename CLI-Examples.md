@@ -1,116 +1,123 @@
-# Initial Installation
+# CLI Examples
 
-		java -jar oscar.jar
+## Versioned Lab Examples
 
-# General Usage
+Run commands from the repository root after `mvn package`. The executable JAR is
+`target/oscar-3.0.0-all.jar`; an installed `oscar.jar` from the same build can be
+used instead.
 
-#### Text To Binary
+| Version | Text Input | Binary Output |
+| --- | --- | --- |
+| DOCSIS 3.1 | [DOCSIS-3.1-LAB.txt](https://github.com/Comcast/Oscar/blob/master/src/com/comcast/oscar/examples/testfiles/DOCSIS-3.1-LAB.txt) | [DOCSIS-3.1-LAB.bin](https://github.com/Comcast/Oscar/blob/master/src/com/comcast/oscar/examples/testfiles/DOCSIS-3.1-LAB.bin) |
+| DOCSIS 4.0 | [DOCSIS-4.0-LAB.txt](https://github.com/Comcast/Oscar/blob/master/src/com/comcast/oscar/examples/testfiles/DOCSIS-4.0-LAB.txt) | [DOCSIS-4.0-LAB.bin](https://github.com/Comcast/Oscar/blob/master/src/com/comcast/oscar/examples/testfiles/DOCSIS-4.0-LAB.bin) |
 
-		java -jar oscar.jar -c -s d 3 -i docsis.txt -o docsis.bin
+These complete lab files use the public CMTS key `SHAREDSECRET`, not a production
+credential. The compiler inserts CM MIC, CMTS MIC, End marker and padding.
+Decompiling displays existing MICs but does not authenticate a file or require
+the key. Recompiling recalculates MICs using the supplied key.
 
-#### Binary to Text
+The D3.1 profile sets upstream/downstream maximum rates to 100 Mbit/s and
+1 Gbit/s. It uses the legacy `Docsis` catalog and its spellings:
+`QualityOfServiceParameterSetType 07` and `MaxSubstainedTrafficRate`.
+The leading zero in `07` is required by that legacy byte-array codec.
 
-		java -jar oscar.jar -d -s d 3 -i docsis.bin -o docsis.txt
+The D4.0 profile sets upstream/downstream maximum rates to 1 and 10 Gbit/s using
+`DataRateUnitSetting 3`. Values 0, 1, 2 and 3 select bps, kbps, Mbps and Gbps;
+the rate fields remain four octets and burst sizes remain bytes. It also enables
+per-flow docsisPIE AQM, a 10 ms classic latency target and downstream histogram
+edges of 0.1, 1 and 10 ms. This is not a Dual Queue aggregate service-flow profile.
 
-#### Binary to Text -> Display all TLV default per specified Specification 
+Neither example promises the configured bandwidth is available. D4.0 coverage
+remains [partial](https://github.com/Comcast/Oscar/blob/master/development/docsis40-implementation.md), with L2VPN and
+eDOCSIS/eSAFE excluded. Real deployment requires an operator-reviewed profile,
+private keys and hardware interoperability testing.
 
-		java -jar oscar.jar -d verbose -s d 3 -i docsis.bin -o docsis.txt
+## Compile the Lab Files
 
-#### Binary to Text -> Dotted OID Output
+```bash
+mkdir -p output
+java -jar target/oscar-3.0.0-all.jar -c -s d 3.1 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key \
+  -i src/com/comcast/oscar/examples/testfiles/DOCSIS-3.1-LAB.txt \
+  -o output/DOCSIS-3.1-LAB.bin
+java -jar target/oscar-3.0.0-all.jar -c -s d4 4.0 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key \
+  -i src/com/comcast/oscar/examples/testfiles/DOCSIS-4.0-LAB.txt \
+  -o output/DOCSIS-4.0-LAB.bin
+```
 
-		java -jar oscar.jar -d dotted -s d 3 -i docsis.bin -o docsis.txt
+## Decompile and Recompile
 
-#### Binary to Text -> Suppress `/*TLV: [x.x]*/`
+Always select the matching family; the binary does not carry Oscar's text wrapper.
 
-		java -jar oscar.jar -d suppress -s d 3 -i docsis.bin -o docsis.txt
+```bash
+java -jar target/oscar-3.0.0-all.jar -d -s d 3.1 \
+  -i output/DOCSIS-3.1-LAB.bin > output/DOCSIS-3.1-roundtrip.txt
+java -jar target/oscar-3.0.0-all.jar -d -s d4 4.0 \
+  -i output/DOCSIS-4.0-LAB.bin > output/DOCSIS-4.0-roundtrip.txt
 
-#### Binary To Text -> Add OID and Display
+java -jar target/oscar-3.0.0-all.jar -c -s d 3.1 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key \
+  -i output/DOCSIS-3.1-roundtrip.txt -o output/DOCSIS-3.1-rebuilt.bin
+java -jar target/oscar-3.0.0-all.jar -c -s d4 4.0 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key \
+  -i output/DOCSIS-4.0-roundtrip.txt -o output/DOCSIS-4.0-rebuilt.bin
 
-		java -jar oscar.jar -d -s d 3 -i docsis.bin -OID [sysContact.0][1234567890][OctetString]
+cmp output/DOCSIS-3.1-LAB.bin output/DOCSIS-3.1-rebuilt.bin
+cmp output/DOCSIS-4.0-LAB.bin output/DOCSIS-4.0-rebuilt.bin
+```
 
-#### Binary To Text -> Add Downstream Frequency and Display
+`cmp` is silent on success. The checked-in pairs are regression-tested for exact
+compiled bytes, independently calculated MICs, decoded rates and recompilation.
 
-		java -jar oscar.jar -d -s d 3 -i docsis.bin -df 723000000
+## Example Sources
 
-#### Binary To Text -> Add CVC Co-Sign Certificate
+- [CM-SP-MULPIv3.1-I21-201020](https://github.com/Comcast/Oscar/blob/master/skills/oscar-docsis-31-config-tlvs/references/sources/CM-SP-MULPIv3.1-I21-201020.txt):
+  C.2.2.7.1, Service Flow Reference, printed p. 694; C.2.2.7.5, Quality of
+  Service Parameter Set Type, p. 695; C.2.2.9.2-3, Maximum Sustained Traffic
+  Rate and Maximum Traffic Burst, pp. 699-701; D.1.2-D.2.1, pp. 733-738.
+- [CM-SP-MULPIv4.0-I12-261014](https://github.com/Comcast/Oscar/blob/master/skills/oscar-docsis-40-config-tlvs/references/sources/CM-SP-MULPIv4.0-I12-261014.txt):
+  C.2.2.7.1 and C.2.2.7.5, pp. 813-815; C.2.2.9.2-3, pp. 819-820;
+  C.2.2.9.15, AQM Encodings, pp. 826-828; C.2.2.9.16, Data Rate Unit
+  Setting, pp. 828-829; Annex D, configuration construction and MICs.
 
-		java -jar oscar.jar -d -s d 3 -i docsis.bin -cvc c=COCVC.der
+## Compile Text to Binary
+```bash
+java -jar oscar.jar -c -s d 3 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key -i docsis.txt -o docsis.bin
+```
 
-#### Binary To Text -> Add CVC Manufacture Certificate
+## Decompile Binary to Text
+```bash
+java -jar oscar.jar -d -s d 3 -i docsis.bin > docsis-roundtrip.txt
+```
 
-		java -jar oscar.jar -s d 3 -d -i docsis.bin -cvc m=MANFUFACTURE-CVC.der
+## Generate Templates
+```bash
+java -jar oscar.jar -s d 3 -ftd > docsis-template.txt
+java -jar oscar.jar -s p 2.0 -ftd > packetcable-2.0-template.txt
+java -jar oscar.jar -s de 2 -ftd > dpoe-template.txt
+```
 
-#### Binary To Text -> Add Software Download Filename
+## Insert Common Values While Compiling
+```bash
+java -jar oscar.jar -c -s d 3 -i docsis.txt -o docsis.bin -df 723000000 -m 5 -f FirmwareName.bin
+```
 
-		java -jar oscar.jar -d -s d 3 -i docsis.bin -f FirmwareName.bin
+## Insert TFTP (IPv4 + IPv6)
+```bash
+java -jar oscar.jar -c -s d 3 -i docsis.txt -o docsis.bin -T v4=10.10.10.10 v6=2001::1
+```
 
-#### Add TFTP Server Address IPv4
+## Insert SNMP OIDs
+```bash
+java -jar oscar.jar -c -s d 3 -i docsis.txt -o docsis.bin -O [sysContact.0][Test][OctetString]
+```
 
-		java -jar oscar.jar -d -s d 3 -i docsis.bin -T v4=10.10.10.10
+## Display Views
+```bash
+java -jar oscar.jar -j -s d 3 -i docsis.bin
+java -jar oscar.jar -x -i docsis.bin
+java -jar oscar.jar -td 22.10.1
+```
 
-#### Binary To Text -> Add TFTP Server IPv6 Long and Short Form
-
-		java -jar oscar.jar -s d 3 -d -i docsis.bin -T v6=2001::1
-
-		java -jar oscar.jar -s d 3 -d -i docsis.bin -T v6=2001:558:ff2e:a92e:221:9bff:fe99:c7a0 
-
-# DOCSIS                                         
-
-#### Create DOCSIS Template File
-
-		java -jar oscar.jar -s d 3 -ftd > docsis.txt
-
-#### Binary To Text -> Add TLV - i.e. UpStream ChannelID
-
-		java -jar oscar.jar -d -s d 3 -i docsis.bin -t 020101
-
-# DPoE
-
-#### Create DPoE Template File
-
-		java -jar oscar.jar -s de -ftd > dpoe.txt
-
-# PacketCable 2.0
-
-#### Create Packet Cable Template File
-
-		java -jar oscar.jar -s p 2.0 -ftd > pktcbl-2.0.txt
-
-#### Binary To Text -> Add DigitMap
-
-		java -jar oscar.jar -s p 2.0 -dm digitMap.txt -c -i pktcbl-2.0.bin -o pktcbl-2.0-DM.bin
-
-
-# UTILITIES
-
-#### Display DigitMap (Packet Cable Only)
-
-		java -jar oscar.jar -ddm -i pktcbl-2.0-DM.bin
-
-#### Bulk Compiling
-
-		java -jar oscar.jar -s d 3 --key key.txt --bulk txt InputDir OutputDir -df 723000000
-
-#### Merge Building -> Binary (Extension is optional and can be anything)
-
-		java -jar oscar.jar -s d 3 --key key.txt -mbb InputDir1 InputDir2 InputDir3 o=OutputDir e=.bin b
-
-#### Merge Building -> Text (Extension is optional and can be anything)
-
-		java -jar oscar.jar -s d 3 --key key.txt -mbb InputDir1 InputDir2 InputDir3 o=OutputDir e=.txt b
-
-#### Get TLV Definition - DestinationMACAddress	 /* TLV: [22.10.1]*/
-
-		java -jar oscar.jar -td 22.10.1
-
-#### HEX Dump
-
-		java -jar oscar.jar -x -i pktcbl-2.0-DigitMap.bin
-
-		java -jar oscar.jar -hex t -i docsis.bin
-
-#### Snmptranslate
-
-		java -jar oscar.jar -tr docsDev
-
-		java -jar oscar.jar -tr 1.3.6.1.2.1.69
+## Bulk and Merge
+```bash
+java -jar oscar.jar -s d 3 -b txt InputDir OutputDir
+java -jar oscar.jar -s d 3 -mbb InputDir1 InputDir2 InputDir3 o=OutputDir e=.bin b
+```

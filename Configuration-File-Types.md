@@ -1,31 +1,42 @@
-### DOCSIS 1.0, 1.1, 2.0, 3.0 and 3.1
+# Configuration File Types
 
-	Docsis {
-	
-	}
-	
-### DPoE 1.0 and 2.0
+## DOCSIS
+DOCSIS 3.1 uses the legacy catalog with `-s d 3.1`:
 
-	DPoE {
-	
-	}
-	
-### PacketCable 1.0, 1.5 and 2.0
+```text
+Docsis {
+}
+```
 
-	PacketCable-1.0 {
-	
-	}
-	
-	PacketCable-1.5 {
-	
-	}
-	
-	PacketCable-2.0 {
-	
-	}
+DOCSIS 4.0 I12 uses its independent catalog with `-s d4 4.0`:
 
-### DataTypes
+```text
+Docsis-4.0 {
+}
+```
 
-[Configuration File Data Types](https://github.com/Comcast/Oscar/wiki/TLV-Dictionary#datatype-selection)
-	
-	
+These empty wrappers illustrate syntax only; complete DOCSIS lab files need
+Network Access, upstream/downstream service flows and compiler-generated MICs
+and End marker. Use the checked-in
+[D3.1 text](https://github.com/Comcast/Oscar/blob/master/src/com/comcast/oscar/examples/testfiles/DOCSIS-3.1-LAB.txt) and
+[D4.0 text](https://github.com/Comcast/Oscar/blob/master/src/com/comcast/oscar/examples/testfiles/DOCSIS-4.0-LAB.txt)
+examples, with commands and binary links in [CLI Examples](https://github.com/Comcast/Oscar/wiki/CLI-Examples).
+Keywords differ between catalogs; do not just change an existing file's wrapper.
+
+## DPoE
+```text
+DPoE {
+}
+```
+
+## PacketCable
+```text
+PacketCable-1.0 {
+}
+PacketCable-1.5 {
+}
+PacketCable-2.0 {
+}
+```
+
+For datatype details, see [TLV Dictionary](https://github.com/Comcast/Oscar/wiki/TLV-Dictionary).
