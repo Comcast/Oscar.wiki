@@ -1,108 +1,291 @@
 # Development Guide
 
-## Prerequisites
-- JDK 21
-- Maven
+[README](https://github.com/Comcast/Oscar/blob/master/README.md) · [Run the release JAR](https://github.com/Comcast/Oscar/wiki/Installation)
 
-Install local dependencies:
+## Checkout and prerequisites
+
+Install Git, a **Java 21 JDK** (including `javac`), and Python 3.
+Use a JDK matching the host architecture. Windows and macOS Java instructions
+are in the [installation guide](https://github.com/Comcast/Oscar/wiki/Installation). Use the checked-in Maven Wrapper:
+`./mvnw` on Linux/macOS or `./mvnw.cmd` in Windows PowerShell. It downloads
+the checksum-pinned Maven distribution from `.mvn/wrapper/maven-wrapper.properties`
+into the user Maven cache on first use; later runs reuse it. No system Maven
+installation or administrator access is needed. On Unix, provide curl or wget,
+unzip, and sha256sum or shasum. Windows uses PowerShell.
+The repository installer is for Linux, not Windows or macOS.
 
 ```bash
-./install.sh
+git clone https://github.com/Comcast/Oscar.git
+cd Oscar
+java -version
+javac -version
+./mvnw -version
 ```
 
-Install development prerequisites (includes `python3`):
+On supported Linux hosts, install development prerequisites with:
 
 ```bash
 ./install.sh --development
 ```
 
-Install dependencies and build a local `oscar.jar`:
+To install prerequisites and build the executable JAR:
 
 ```bash
 ./install.sh --build-oscar-jar
 ```
 
-This creates symlinks `oscar.jar` and `latest-build` that point at the shaded jar in `dist/`.
-Release automation in CI still produces a real `oscar.jar` file for packaging.
+The build creates local `oscar.jar` and `latest-build` symlinks into `dist/`.
+CI publishes a regular `oscar.jar` file. The development installer also provides
+GitHub CLI; authentication and publication are separate actions.
 
-## Build
+## Build and test
+
+Dependency security is checked monthly, on the first day at 08:23 UTC, through
+the [Dependency security workflow](https://github.com/Comcast/Oscar/actions/workflows/dependency-security.yml).
+Use **Run workflow** to check sooner, or run locally:
 
 ```bash
-mvn -q -DskipTests package
+python3 tools/quality/dependency-security.py
 ```
 
-## Test
+This resolves dependencies and queries OSV; it requires network access but no
+API key. Reports are written to `target/security-audit/`. Exit status is `0`
+for no advisory matches, `1` for findings, and `2` for an incomplete scan.
+See [scope and limitations](https://github.com/Comcast/Oscar/blob/master/docs/architecture.md#monthly-dependency-monitoring).
+
+Run from the checkout root (use `./mvnw.cmd` instead in PowerShell):
 
 ```bash
-mvn -q test
+./mvnw package
+./mvnw test
 ```
 
-## Full Validation
+See [in-memory API round-trip coverage](https://github.com/Comcast/Oscar/blob/master/docs/api-roundtrip-tests.md) for the
+supported configuration editions and focused test command.
 
-Run format, hygiene, compile, and tests:
+The package step runs tests and builds executable and thin JARs. To run the
+current executable build on Linux or macOS:
+
+```bash
+java -jar target/oscar-3.2.1-all.jar --help
+```
+
+In PowerShell use `java -jar .\target\oscar-3.2.1-all.jar --help`.
+
+Full repository validation uses Bash, the formatter, hygiene checks, and Maven:
 
 ```bash
 tools/run-all.sh
 ```
 
-## Clean
+Use the repository's Linux development environment for the complete shell
+workflow; Maven alone does not run all tooling checks.
 
-Remove generated artifacts:
+## Artifacts and runtime resources
+
+| Artifact | Purpose |
+| --- | --- |
+| `oscar-all.jar` / `oscar.jar` | Standalone CLI with runtime dependencies |
+| `oscar-thin.jar` | Integration library requiring a dependency classpath |
+
+Release assets include individual SHA-256 checksum files. Neither variant
+includes examples or test classes. Build a thin-JAR classpath locally with:
 
 ```bash
-tools/clean.sh --all
+./mvnw dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/lib
+java -cp "target/oscar-3.2.1.jar:target/lib/*" com.comcast.oscar.cli.Main --help
 ```
 
-## Release
+Windows classpaths use `;` instead of `:`. Downloaded thin JARs likewise require
+their runtime dependencies; they are not standalone replacements for `oscar.jar`.
 
-Build release artifacts:
+See [resource maintenance](https://github.com/Comcast/Oscar/blob/master/res/README.md) for the bundled SNMP map and
+runtime cache; do not maintain a duplicate map in a consuming application.
+
+| Directory | Contents |
+| --- | --- |
+| `target/` | Maven output |
+| `dist/` | Packaged release artifacts |
+| `output/` | Generated examples and test output |
+
+`tools/clean.sh --all` removes generated outputs. Use it only when cleanup is
+intended, not as a prerequisite for every build.
+
+## Examples and API development
+
+Use [CLI Examples](https://github.com/Comcast/Oscar/wiki/CLI-Examples) for DOCSIS lab profiles and compile/decompile
+commands. The public lab key is not a production credential; `-k` takes a file.
+Read [MIC verification](https://github.com/Comcast/Oscar/blob/master/docs/mic-verification.md),
+[SNMP value export](https://github.com/Comcast/Oscar/blob/master/docs/snmp-value-export.md), and
+[DOCSIS 4.0 coverage](https://github.com/Comcast/Oscar/blob/master/development/docsis40-implementation.md) for API
+behavior and current limitations. Passing fixtures does not establish device
+interoperability.
+
+## Version bumps
+
+The release version is defined only in `pom.xml`. Maven generates
+`oscar-build.properties`; `BuildInfo.version()` and the CLI banners read it.
+Run Maven `process-resources` before launching compiled classes from an IDE;
+the legacy Ant build is not a supported version-metadata build path.
+Missing or unfiltered metadata fails explicitly instead of reporting a stale version.
+
+Use Python 3 and the bump-only helper to update the POM and current documentation
+references. Java source is not rewritten:
 
 ```bash
-python3 tools/release/release.py
+tools/bump-version.sh --bump minor --dry-run
+tools/bump-version.sh --bump minor
 ```
 
-By default this will:
-- bump maintenance version (`X.Y.Z` -> `X.Y.(Z+1)`)
-- sync version in `pom.xml` and `src/com/comcast/oscar/constants/Constants.java`
-- run checks and package artifacts
-- commit the version bump (`release: vX.Y.Z`)
-- create release tag (`vX.Y.Z`)
-- push commit and tag to `origin`
+The default is a patch bump; `--bump major`, `--bump minor`, and `--bump patch`
+are supported (`maintenance` is an alias for patch). Alternatively, select a
+higher numeric version with `--set-version 4.0.0`. The script validates all
+input files before writing, preserves unrelated documentation edits, and works
+from any directory when invoked by its path. It does not build, commit, tag,
+or push, and dry runs leave files unchanged. Review the diff and run
+`tools/run-all.sh` before committing and tagging the release.
 
-Release guardrails:
-- Must run from `main` or `master`
-- Working tree must be clean before release starts
-
-Explicit bump options:
+After committing, ensure a release tag exists locally, or explicitly publish it
+to `origin`:
 
 ```bash
-python3 tools/release/release.py --bump major
-python3 tools/release/release.py --bump minor
+tools/update-tag.sh --tag v3.2.1
+tools/update-tag.sh -t v3.2.1 --push
+```
+
+Tags must start with `v` and have three numeric components. Missing local tags
+are annotated on the current commit; existing tags are never moved. `--push`
+also checks `origin`, fetches remote-only tags, publishes missing remote tags,
+and rejects conflicts. Without `--push`, no remote is contacted. The helper
+does not bump versions, commit changes, or publish a GitHub release.
+
+## Prepare a release
+
+Commit the intended changes first. The release helper requires a clean working
+tree on `main` or `master`. By default it bumps the patch version, runs checks,
+builds, commits, tags, and pushes to `origin`:
+
+```bash
 python3 tools/release/release.py --bump maintenance
 ```
 
-Change git behavior:
+Use `--bump minor` or `--bump major` for larger releases. Inspect without changes:
 
 ```bash
-python3 tools/release/release.py --no-push
-python3 tools/release/release.py --no-tag
-python3 tools/release/release.py --no-commit
-```
-
-Dry-run:
-
-```bash
+python3 tools/release/release.py --next-version
 python3 tools/release/release.py --dry-run
 ```
 
-Show current and next version only:
+`--no-push`, `--no-tag`, and `--no-commit` control the corresponding Git actions.
+Use `--help` for constraints. Preparing a release is separate from publishing
+its GitHub release below.
+
+## Publish a GitHub release
+
+Authenticate GitHub CLI after installing development prerequisites:
 
 ```bash
-python3 tools/release/release.py -v
-python3 tools/release/release.py --next-version --bump minor
+gh auth login
+gh auth status
 ```
 
-## Output Locations
-- Local generated test/output files: `output/`
-- Distributable jars from package flow: `dist/`
-- Maven build workspace: `target/`
+Publish an existing pushed tag (compatible with older `gh` versions):
+
+```bash
+python3 tools/release/publish-release.py --tag v3.2.1 --dry-run
+python3 tools/release/publish-release.py --tag v3.2.1
+```
+
+Pushing a version tag automatically starts the unified `ci.yml` pipeline.
+No separate publish command is needed for new tags. The helper above is a manual
+recovery command: it checks the remote tag, then dispatches the same pipeline
+at that tag. It never creates a release ahead of validation. An existing
+published release is left unchanged; an existing draft requires review.
+`--dry-run` checks GitHub state without dispatching a workflow.
+
+For an old tag that predates the unified workflow, use the original run's
+GitHub rerun controls; dispatch requires `ci.yml` to support it at that tag.
+
+This publisher does not bump versions, commit, push tags, or build locally.
+Use `tools/release/release.py` for local release preparation and
+`tools/update-tag.sh --tag v3.2.1 --push` to publish the prepared tag first.
+
+## Documentation maintenance
+
+Keep the root README focused on user installation and links. Maintain setup,
+build, release, and resource details here or in focused linked guides. Follow
+[documentation-layout](https://github.com/Comcast/Oscar/blob/master/skills/documentation-layout/SKILL.md).
+
+Wiki sources live under `docs/wiki/`. Preview with `tools/update-wiki.sh`; see
+[wiki publishing](https://github.com/Comcast/Oscar/blob/master/docs/wiki-publishing.md) before publishing.
+
+## Push branch changes
+
+After committing, run:
+
+```bash
+tools/git/git-push.sh --master
+```
+
+This checks and pushes only the current main/master branch; it does not create
+or publish a release. See the [Git helper guide](https://github.com/Comcast/Oscar/blob/master/tools/git/README.md)
+for clean-checkout requirements, validation, and retry behavior.
+
+## Registry architecture
+
+See [embedded-device catalog architecture](https://github.com/Comcast/Oscar/blob/master/docs/architecture.md#embedded-device-catalogs)
+for eRouter composition and the planned eSTB/eMTA extension model.
+
+## QA hygiene scope
+
+`tools/run-all.sh` formats handwritten Java, checks changed SPDX headers and years,
+runs quality/release helper tests, compiles/packages, verifies both JAR versions,
+and runs JUnit. Generated ANTLR sources are excluded from manual formatting and
+header checks, but remain compiled and tested. See the
+[QA audit](https://github.com/Comcast/Oscar/blob/master/docs/qa-hygiene-audit.md) for manual checks and remaining legacy gaps.
+
+
+## CodeQL before CI and release builds
+
+`.github/workflows/ci.yml` owns one pipeline for master/main pushes, version-tag
+pushes, pull requests and manual dispatch. One CodeQL Java analysis gates a
+matrix of Ubuntu 22.04/24.04/26.04, macOS 14 Apple Silicon and Windows 11 ARM
+(x64 Temurin Java under emulation). Unix jobs retain the formatting, hygiene
+and Python tooling checks. Every OS builds JARs and runs JUnit with
+`./mvnw -B clean verify`; reports are retained even on failure.
+
+Only a version-tag push or manual dispatch at a version tag can publish.
+All OS jobs must succeed, and the tag must be `vMAJOR.MINOR.PATCH` matching
+the POM version. The final job builds thin/all JARs, checks their contents,
+generates SHA-256 checksums and publishes the release assets with generated
+notes. Master/main pushes and pull requests run validation only; they never
+publish a JAR release. Failed or cancelled prerequisites block publication.
+Runs for the same ref are serialized to avoid overlapping publication.
+
+CodeQL findings go to GitHub Security. A successful analysis containing alerts
+does not itself fail this gate; alert severity policy is separate. Disable
+GitHub default CodeQL setup if enabled to avoid duplicate analysis. Local lint
+and tests do not replace the GitHub OS matrix or the security scan.
+
+```mermaid
+flowchart TD
+    Event[Branch push, PR, tag push or manual run] --> Scan[CodeQL]
+    Scan --> OS[Ubuntu + macOS + Windows checks]
+    OS --> Gate{All pass and version tag?}
+    Gate -->|Branch or PR| Done[Validation complete; no release]
+    Gate -->|Tag matches POM| Jars[Build JARs and checksums]
+    Jars --> Publish[Publish GitHub release and assets]
+    Scan -->|Failure| Stop[Block downstream jobs]
+    OS -->|Failure| Stop
+```
+
+The README's unified status badge covers the complete pipeline. Windows tests
+use x64 emulation on ARM, not native x64 hardware; no MSI is built by OSCAR.
+
+### Recheck an up-to-date branch
+
+Use `tools/git/git-push.sh --master --force-push` to run local checks even
+when origin already has the current commit. This option never passes Git's
+force flag, overwrites tags, bypasses checks, or permits uncommitted changes.
+The no-change message suggests this option; dirty checkouts still require
+committing or stashing first.

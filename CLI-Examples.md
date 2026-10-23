@@ -3,7 +3,7 @@
 ## Versioned Lab Examples
 
 Run commands from the repository root after `mvn package`. The executable JAR is
-`target/oscar-3.0.0-all.jar`; an installed `oscar.jar` from the same build can be
+`target/oscar-3.2.0-all.jar`; an installed `oscar.jar` from the same build can be
 used instead.
 
 | Version | Text Input | Binary Output |
@@ -29,17 +29,17 @@ edges of 0.1, 1 and 10 ms. This is not a Dual Queue aggregate service-flow profi
 
 Neither example promises the configured bandwidth is available. D4.0 coverage
 remains [partial](https://github.com/Comcast/Oscar/blob/master/development/docsis40-implementation.md), with L2VPN and
-eDOCSIS/eSAFE excluded. Real deployment requires an operator-reviewed profile,
+eDOCSIS/eSAFE excluded except the reviewed eRouter subset. Real deployment requires an operator-reviewed profile,
 private keys and hardware interoperability testing.
 
 ## Compile the Lab Files
 
 ```bash
 mkdir -p output
-java -jar target/oscar-3.0.0-all.jar -c -s d 3.1 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key \
+java -jar target/oscar-3.2.0-all.jar -c -s d 3.1 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key \
   -i src/com/comcast/oscar/examples/testfiles/DOCSIS-3.1-LAB.txt \
   -o output/DOCSIS-3.1-LAB.bin
-java -jar target/oscar-3.0.0-all.jar -c -s d4 4.0 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key \
+java -jar target/oscar-3.2.0-all.jar -c -s d4 4.0 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key \
   -i src/com/comcast/oscar/examples/testfiles/DOCSIS-4.0-LAB.txt \
   -o output/DOCSIS-4.0-LAB.bin
 ```
@@ -49,14 +49,14 @@ java -jar target/oscar-3.0.0-all.jar -c -s d4 4.0 -k src/com/comcast/oscar/examp
 Always select the matching family; the binary does not carry Oscar's text wrapper.
 
 ```bash
-java -jar target/oscar-3.0.0-all.jar -d -s d 3.1 \
+java -jar target/oscar-3.2.0-all.jar -d -s d 3.1 \
   -i output/DOCSIS-3.1-LAB.bin > output/DOCSIS-3.1-roundtrip.txt
-java -jar target/oscar-3.0.0-all.jar -d -s d4 4.0 \
+java -jar target/oscar-3.2.0-all.jar -d -s d4 4.0 \
   -i output/DOCSIS-4.0-LAB.bin > output/DOCSIS-4.0-roundtrip.txt
 
-java -jar target/oscar-3.0.0-all.jar -c -s d 3.1 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key \
+java -jar target/oscar-3.2.0-all.jar -c -s d 3.1 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key \
   -i output/DOCSIS-3.1-roundtrip.txt -o output/DOCSIS-3.1-rebuilt.bin
-java -jar target/oscar-3.0.0-all.jar -c -s d4 4.0 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key \
+java -jar target/oscar-3.2.0-all.jar -c -s d4 4.0 -k src/com/comcast/oscar/examples/testfiles/DOCSIS-LAB.key \
   -i output/DOCSIS-4.0-roundtrip.txt -o output/DOCSIS-4.0-rebuilt.bin
 
 cmp output/DOCSIS-3.1-LAB.bin output/DOCSIS-3.1-rebuilt.bin
@@ -121,3 +121,36 @@ java -jar oscar.jar -td 22.10.1
 java -jar oscar.jar -s d 3 -b txt InputDir OutputDir
 java -jar oscar.jar -s d 3 -mbb InputDir1 InputDir2 InputDir3 o=OutputDir e=.bin b
 ```
+
+## eRouter scope update
+
+The reviewed type-202 subset is now shared by DOCSIS and DOCSIS 4.0 through
+explicit registry profiles. The enabled settings are initialization, TR-069 fields other than ACS Override, RA interval,
+multicast server, Link-ID and topology. Remaining eSAFE settings and unresolved
+eRouter encodings remain deferred. See `docs/architecture.md` in the repository.
+
+## OpenCable/eSTB settings
+
+Regular DOCSIS supports OpenCable IP-mode, prefix-validation, SNMP and
+SEB cipher-bitmap settings beneath `eSTBConfig` (217). For example, insert this
+fragment inside an existing DOCSIS configuration:
+
+```text
+eSTBConfig {
+    IPModeControl 2;
+    HomeNetworkPrefixValidation {
+        InstanceNumber 1;
+        PrefixUsage 1;
+        IPAddressVersion 1;
+        IPv4PrefixLength 24;
+        IPv4SubnetAddress 192.0.2.0;
+    }
+}
+```
+
+This uses synthetic values and is not a complete provisioning profile.
+Repeated prefix and SNMP access entries retain their source order.
+OpenCable is not enabled in the DOCSIS 4.0 registry. See the [coverage and remaining work](https://github.com/Comcast/Oscar/blob/master/docs/architecture.md#opencableestb-coverage).
+
+Use the [OpenCable verification and lab checklist](https://github.com/Comcast/Oscar/blob/master/docs/opencable-verification.md)
+for SNMP syntax changes, source interpretations and hardware acceptance.
